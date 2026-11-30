@@ -3,6 +3,10 @@
 ## 2026-11-30
 
 - doku: Benutzer auf dem Pi (`pi`) in CLAUDE.md eingetragen.
+- pakete: Unterbrochenen dpkg-Lauf vom 05.09.2026 repariert, `apt upgrade` nachgeholt, `dnsutils` installiert (Nutzer).
+  - Ursache: `docker-ce`-Postinst startete Docker neu; die alte Unit hatte `Requires=docker.service` und wurde dadurch mitten im dpkg gestoppt (SIGTERM). Seitdem scheiterte die alte Wartung jede Woche (Exitcode 100).
+  - zurückgehalten: Kernel-Pakete `linux-image/headers-rpi-{2712,v8}` 6.12.115 (brauchen `full-upgrade`, §5).
+- wartung: Alte Routine `pi-weekly-maintenance` (Skript + Service + Timer) 1:1 nach `system/` gesichert. Versand über `mail` → sendmail → msmtp-Standardkonto, daher `MAIL_COMMAND="auto"` unverändert.
 
 ## 2026-11-14
 

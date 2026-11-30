@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+RECIPIENT="pi@stauber.email"
+HOST="$(hostname)"
+HISTORY_LOG="/var/log/pi-maintenance.log"
+RUN_LOG="$(mktemp /tmp/pi-maintenance.XXXXXX.log)"
+
+finish() {
+    rc=$?
+    trap - EXIT
+
+    {
+        echo
+        echo "Ende: $(date --iso-8601=seconds)"
+        if [[ -f /var/run/reboot-required ]]; then
+            echo "HINWEIS: Ein Neustart ist erforderlich, wurde aber nicht automatisch ausgeführt."
+        else
+            echo "Kein Neustart erforderlich."
+        fi
+    } >> "$RUN_LOG"
+
+    cat "$RUN_LOG" >> "$HISTORY_LOG"
+
+    if [[ $rc -eq 0 ]]; then
+        subject="Raspberry Pi Wartung erfolgreich: ${HOST}"
+    else
+        subject="Raspberry Pi Wartung FEHLGESCHLAGEN: ${HOST}"
+    fi
+
+    mail -s "$subject" "$RECIPIENT" < "$RUN_LOG" || true
+    rm -f "$RUN_LOG"
+    exit "$rc"
+}
+
+trap finish EXIT
+
+{
+    echo "========================================"
+    echo "Wöchentliche Raspberry-Pi-Wartung"
+    echo "Host: $HOST"
+    echo "Start: $(date --iso-8601=seconds)"
+    echo "========================================"
+
+    echo
+    echo "### Debian-Pakete aktualisieren"
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get upgrade -y
+    apt-get autoremove -y
+    apt-get autoclean
+
+    declare -a COMPOSE_FILES=(
+        "/opt/compose/homeassistant/compose.yaml"
+        "/data/compose/1/docker-compose.yml"
+        "/data/compose/8/docker-compose.yml"
+        "/opt/compose/portainer/compose.yaml"
+    )
+
+    for compose_file in "${COMPOSE_FILES[@]}"; do
+        echo
+        echo "### Compose-Projekt: $compose_file"
+        docker compose -f "$compose_file" config --quiet
+        docker compose -f "$compose_file" pull
+        docker compose -f "$compose_file" up -d
+    done
+
+    echo
+    echo "### Alte, nicht mehr verwendete Docker-Images entfernen"
+    docker image prune -f
+
+    echo
+    echo "### Containerstatus"
+    docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+} > "$RUN_LOG" 2>&1

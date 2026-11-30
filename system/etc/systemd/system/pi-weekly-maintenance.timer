@@ -1,0 +1,10 @@
+[Unit]
+Description=Raspberry-Pi-Wartung samstags um 04:00 Uhr
+
+[Timer]
+OnCalendar=Sat *-*-* 04:00:00
+Persistent=true
+Unit=pi-weekly-maintenance.service
+
+[Install]
+WantedBy=timers.target
