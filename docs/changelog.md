@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30
+
+- doku: Benutzer auf dem Pi (`pi`) in CLAUDE.md eingetragen.
+
 ## 2026-11-14
 
 - repo: Struktur nach CLAUDE.md angelegt (CLAUDE.md, scripts/, system/, services/, docs/).

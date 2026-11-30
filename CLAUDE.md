@@ -14,7 +14,7 @@ Claude läuft auf dem **Mac** und erreicht den Pi ausschließlich per **SSH**. D
 | Betriebssystem | Raspberry Pi OS 64-Bit (Debian 12 Bookworm), Paketquellen: Debian, Raspberry Pi, Docker |
 | SSH-Alias | `pi` (definiert in `~/.ssh/config` auf dem Mac) |
 | IP im Heimnetz | `<192.168.x.x>` (fest per DHCP-Reservierung im UniFi) |
-| Benutzer auf dem Pi | `<benutzername>` |
+| Benutzer auf dem Pi | `pi` |
 | Repo auf dem Pi | `~/homelab` (nur lesend geklont über GitHub-Deploy-Key) |
 | GitHub-Repo | `github.com/andreasstauber/homelab` (privat) |
 | Netzwerk | Nur Heimnetz, **keine** Portfreigaben ins Internet. Fernzugriff nur über UniFi-VPN. |
