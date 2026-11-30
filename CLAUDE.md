@@ -29,7 +29,11 @@ Claude läuft auf dem **Mac** und erreicht den Pi ausschließlich per **SSH**. D
 | `pihole` | Portainer-Stack (`/data/compose/1/` im Portainer-Container) | – noch nicht im Repo | 53, `<Web-Port>` | DNS-Filter, DNS für das UniFi-LAN |
 | `portainer` | `<Einzelcontainer?>` | – noch nicht im Repo | `<Port>` | Container-Verwaltung |
 | `pi-maintenance` | systemd-Timer (Sa 04:00) | `scripts/`, `system/etc/` | – | Wöchentliche Wartung, siehe §11 |
+| `homebridge` | Portainer-Stack `homebridge-stack` | – noch nicht im Repo | `<Port>` | HomeKit-Bridge (Ist-Aufnahme ausstehend) |
 
+> Abgelöst am 2026-11-30: `pi-weekly-maintenance.timer` (deaktiviert, Dateien in `system/` gesichert, Skript liegt noch auf dem Pi).
+> Weitere Container ohne Eintrag: `portainer-vor-compose` (Einzelcontainer, teilt sich vermutlich die Daten mit `portainer`), `homeassistant-vor-compose` (seit 08/2026 beendet).
+>
 > Ist-Aufnahme der Container steht noch aus (`docs/runbooks/ist-aufnahme.md`). Bis dahin sind die Angaben zu pihole/portainer unbestätigt.
 
 ## 3. Repo-Struktur
