@@ -20,7 +20,7 @@
 # =============================================================================
 set -uo pipefail
 
-VERSION="2.1.0"
+VERSION="2.1.1"
 CONFIG_FILE="${PI_MAINT_CONFIG:-/etc/pi-maintenance.conf}"
 DRY_RUN=0
 NO_MAIL=0
@@ -191,9 +191,19 @@ step_health() {
 # 2. Debian-Pakete
 # =============================================================================
 
+# Einzeln prüfen: procps-ng >= 4 lehnt Muster über 15 Zeichen ab
+# (findet dann nie etwas), ein Muster 'apt|dpkg|...' ginge also ins Leere.
+pkg_manager_running() {
+    local p
+    for p in apt apt-get aptitude dpkg unattended-upgr; do
+        pgrep -x "$p" >/dev/null && return 0
+    done
+    return 1
+}
+
 wait_for_package_managers() {
     local waited=0
-    while pgrep -x 'apt|apt-get|aptitude|dpkg|unattended-upgr' >/dev/null; do
+    while pkg_manager_running; do
         if (( waited >= APT_LOCK_TIMEOUT )); then
             record FEHLER "Paketverwaltung" "nach ${APT_LOCK_TIMEOUT}s noch durch anderen Prozess belegt"
             return 1

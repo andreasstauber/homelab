@@ -16,4 +16,5 @@
   - apt upgrade automatisch, Container-Updates nur gemeldet (statt automatisch, Fehler vom 22.08.2026 mit `/data/compose/1/docker-compose.yml` entfällt)
   - Gesundheitscheck (Speicher, RAM, Temperatur, Unterspannung, fehlgeschlagene Units, Container-Status), Status pro Schritt, Exitcode 1 bei Fehler
   - v2.1.0: Mail an dieselbe Adresse wie bisher, Versand automatisch über msmtp/sendmail; fehlgeschlagener Versand = Exitcode 1
+  - v2.1.1 (30.11.): Warten auf laufendes apt/dpkg repariert – `pgrep` mit Muster über 15 Zeichen fand nie etwas (procps-ng 4); jetzt Prüfung je Prozessname
   - **noch nicht auf dem Pi installiert**, siehe `docs/runbooks/wartung-einrichten.md`
