@@ -26,13 +26,14 @@ Claude läuft auf dem **Mac** und erreicht den Pi ausschließlich per **SSH**. D
 | Service | Art | Pfad im Repo | Port(s) | Zweck |
 |---|---|---|---|---|
 | `homeassistant` | Docker Compose (Host-Datei `/opt/compose/homeassistant/compose.yaml`) | – noch nicht im Repo | 8123 | Hausautomation |
-| `pihole` | Portainer-Stack (`/data/compose/1/` im Portainer-Container) | – noch nicht im Repo | 53, `<Web-Port>` | DNS-Filter, DNS für das UniFi-LAN |
-| `portainer` | `<Einzelcontainer?>` | – noch nicht im Repo | `<Port>` | Container-Verwaltung |
+| `pihole` | Portainer-Stack `pihole` (Stack 8, Compose-Datei fehlt), Daten auf dem Host unter `/data/compose/8/` | – noch nicht im Repo | 53, `<Web-Port>` | DNS-Filter, DNS für das UniFi-LAN |
+| `portainer` | Docker Compose (Host-Datei `/opt/compose/portainer/compose.yaml`), Volume `portainer_data` | – noch nicht im Repo | 8000, 9000 (HTTP) | Container-Verwaltung |
 | `pi-maintenance` | systemd-Timer (Sa 04:00) | `scripts/`, `system/etc/` | – | Wöchentliche Wartung, siehe §11 |
-| `homebridge` | Portainer-Stack `homebridge-stack` | – noch nicht im Repo | `<Port>` | HomeKit-Bridge (Ist-Aufnahme ausstehend) |
+| `homebridge` | Portainer-Stack `homebridge-stack` (Stack 1, Compose-Datei fehlt) | – noch nicht im Repo | `<Port>` | HomeKit-Bridge (Ist-Aufnahme ausstehend) |
 
 > Abgelöst am 2026-11-30: `pi-weekly-maintenance.timer` (deaktiviert, Dateien in `system/` gesichert, Skript liegt noch auf dem Pi).
-> Weitere Container ohne Eintrag: `portainer-vor-compose` (Einzelcontainer, teilt sich vermutlich die Daten mit `portainer`), `homeassistant-vor-compose` (seit 08/2026 beendet).
+> Weitere Container ohne Eintrag: `portainer-vor-compose` (alter Einzelcontainer, am 2026-12-01 gestoppt, `restart=no`, nicht gelöscht), `homeassistant-vor-compose` (seit 08/2026 beendet).
+> Die Compose-Dateien der Portainer-Stacks (`/data/compose/1|8/docker-compose.yml` im Portainer-Container) existieren nicht mehr; bei der Übernahme ins Repo aus `docker inspect` rekonstruieren.
 >
 > Ist-Aufnahme der Container steht noch aus (`docs/runbooks/ist-aufnahme.md`). Bis dahin sind die Angaben zu pihole/portainer unbestätigt.
 

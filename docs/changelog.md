@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01
+
+- portainer: Doppelbetrieb beendet. `portainer` (Compose, `/opt/compose/portainer/`) und der alte Einzelcontainer `portainer-vor-compose` nutzten dasselbe Volume `portainer_data` und dieselben Ports; nach jedem Docker-Neustart sperrte einer die Datenbank, der andere lief in einer Neustartschleife (`failed opening store: timeout`). Seit 2026-11-30 war die Oberfläche gar nicht erreichbar.
+  - `portainer-vor-compose`: `restart=no`, gestoppt (nicht gelöscht). Rückweg: `docker stop portainer && docker update --restart=always portainer-vor-compose && docker start portainer-vor-compose`
+  - Sicherung `portainer_data` → `/home/pi/backup/portainer_data-2026-12-01.tar.gz` (Nutzer)
+  - `portainer` gestartet: Port 9000 HTTP 200, keine Neustarts, keine Fehler im Log
+- doku: CLAUDE.md §2 korrigiert (Pi-hole = Stack 8, Homebridge = Stack 1, Portainer = Compose, Ports 8000/9000).
+
 ## 2026-11-30
 
 - doku: Benutzer auf dem Pi (`pi`) in CLAUDE.md eingetragen.
